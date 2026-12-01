@@ -1,16 +1,1 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".nav");
-if (menuButton && navigation) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.textContent = isOpen ? "✕" : "☰";
-  });
-  navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.textContent = "☰";
-  }));
-}
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));}document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.main-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();

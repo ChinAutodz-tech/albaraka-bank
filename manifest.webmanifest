@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "بنك البركة الجزائري",
+  "short_name": "البركة",
+  "description": "الموقع التعريفي لبنك البركة الجزائري",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#08764b",
+  "categories": [
+    "finance",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

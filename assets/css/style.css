@@ -4,3 +4,7 @@
 .contactdetails a{display:inline-flex;align-items:center;direction:ltr;background:#ffffff18;border:1px solid #ffffff55;color:#fff;padding:9px 15px;border-radius:3px;font-size:13px;font-weight:700}
 .contactdetails a:hover{background:#fff;color:var(--g)}
 @media(max-width:760px){.contactdetails{gap:8px}.contactdetails a{font-size:11px;padding:8px 10px}}
+
+.install-app-btn{border:0;background:var(--r);color:#fff;padding:10px 14px;border-radius:3px;font:700 12px "Noto Sans Arabic",Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
+.install-app-btn[hidden]{display:none}
+@media(max-width:760px){.install-app-btn{position:absolute;left:58px;top:20px;padding:8px 10px;font-size:10px}.headinner{position:relative}}

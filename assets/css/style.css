@@ -8,3 +8,26 @@
 .install-app-btn{border:0;background:var(--r);color:#fff;padding:10px 14px;border-radius:3px;font:700 12px "Noto Sans Arabic",Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
 .install-app-btn[hidden]{display:none}
 @media(max-width:760px){.install-app-btn{position:absolute;left:58px;top:20px;padding:8px 10px;font-size:10px}.headinner{position:relative}}
+
+
+/* Always-visible customer support information panel */
+.customer-help{background:#f1f7f3;border-bottom:1px solid #dce9e0;padding:20px 0}
+.customer-help-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.customer-help-copy{max-width:690px}
+.customer-help-label{display:inline-block;color:var(--r);font-size:11px;font-weight:800}
+.customer-help h2{font-size:21px;line-height:1.5;color:var(--gd);margin:2px 0 4px}
+.customer-help p{font-size:13px;color:var(--muted);margin:0 0 5px}
+.customer-help small{display:block;color:#8a4c18;font-size:11px;line-height:1.8}
+.customer-help-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.customer-help-actions a{display:inline-block;padding:10px 15px;border-radius:3px;font-size:12px;font-weight:700}
+.customer-help-primary{background:var(--g);color:#fff}
+.customer-help-secondary{border:1px solid var(--g);color:var(--g);background:#fff}
+.customer-help-actions a:hover{filter:brightness(.94)}
+@media(max-width:760px){
+ .customer-help{padding:15px 0}
+ .customer-help-inner{display:block}
+ .customer-help h2{font-size:18px}
+ .customer-help p{font-size:12px}
+ .customer-help-actions{margin-top:12px;flex-wrap:wrap}
+ .customer-help-actions a{font-size:11px;padding:9px 12px}
+}

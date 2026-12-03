@@ -2,18 +2,25 @@
 <div class="topline"><div class="container topinner"><span>بنك البركة الجزائري</span><div><a href="https://www.albaraka-bank.dz/contact/?lang=ar">اتصل بنا</a><a href="https://www.albaraka-bank.dz/agences/?lang=ar">وكالاتنا</a><span>العربية⌄</span></div></div></div>
 <header class="header"><div class="container headinner"><a class="logo" href="#home"><img src="https://www.albaraka-bank.dz/wp-content/uploads/2023/10/baraka-logo-ar.png" alt="شعار بنك البركة الجزائري"></a><button class="menubtn" aria-label="القائمة">☰</button><nav class="nav"><a class="active" href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#individuals">الأفراد</a><a href="#business">المؤسسات</a><a href="#services">خدماتنا</a><a href="#news">الأخبار</a><a href="#contact">اتصل بنا</a></nav><a class="headcta" href="https://www.albaraka-bank.dz/?lang=ar">اكتشف خدماتنا ←</a><button class="install-app-btn" id="install-app" hidden>تثبيت التطبيق</button></div></header>
 
-<section class="customer-help" aria-label="معلومات خدمة الزبائن">
+<section class="customer-help" id="customer-request" aria-label="نموذج طلب معلومات تجريبي">
   <div class="container customer-help-inner">
     <div class="customer-help-copy">
-      <span class="customer-help-label">خدمة الزبائن</span>
-      <h2>نحن هنا لمساعدتكم</h2>
-      <p>للاستفسارات وطلبات المعلومات، يرجى التواصل عبر القنوات الرسمية لبنك البركة الجزائري.</p>
-      <small>تنبيه أمني: لا تشاركوا رقم البطاقة أو الرقم السري أو رمز OTP عبر هذا الموقع أو مع أي شخص.</small>
+      <span class="customer-help-label">نموذج تجريبي</span>
+      <h2>طلب معلومات العميل</h2>
+      <p>أدخل بيانات التواصل العامة وموضوع استفسارك. هذا النموذج للعرض التجريبي فقط ولا يرسل أو يحفظ البيانات.</p>
+      <span class="demo-disclosure">واجهة تجريبية مستقلة، وليست قناة مصرفية رسمية.</span>
     </div>
-    <div class="customer-help-actions">
-      <a class="customer-help-primary" href="https://www.albaraka-bank.dz/contact/?lang=ar" target="_blank" rel="noopener noreferrer">التواصل الرسمي مع البنك ↗</a>
-      <a class="customer-help-secondary" href="https://www.albaraka-bank.dz/agences/?lang=ar" target="_blank" rel="noopener noreferrer">العثور على وكالة</a>
-    </div>
+    <form class="customer-request-form" id="customer-request-form">
+      <div class="customer-form-grid">
+        <label>الاسم الكامل<input name="name" type="text" autocomplete="name" maxlength="80" placeholder="أدخل اسمك" required></label>
+        <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="05xxxxxxxx" required></label>
+        <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com"></label>
+        <label>موضوع الطلب<select name="subject" required><option value="">اختر موضوع الطلب</option><option>معلومات عامة</option><option>المنتجات والخدمات</option><option>معلومات الوكالات</option><option>استفسار آخر</option></select></label>
+        <label class="customer-message">تفاصيل الاستفسار<textarea name="message" rows="2" maxlength="500" placeholder="اكتب استفسارك دون إدخال أي معلومات مصرفية سرية"></textarea></label>
+      </div>
+      <button type="submit">إرسال الطلب التجريبي</button>
+      <p class="customer-form-status" id="customer-form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 <main><section class="hero" id="home"><div class="slides"><div class="slide active" style="--img:url('https://www.albaraka-bank.dz/wp-content/uploads/2025/02/slid-ar1400x700.jpg')"></div><div class="slide" style="--img:url('https://www.albaraka-bank.dz/wp-content/uploads/2025/05/MOTO-1400x700-1.jpg')"></div><div class="slide" style="--img:url('https://www.albaraka-bank.dz/wp-content/uploads/2025/05/yousr-ar-1.jpg')"></div></div><div class="shade"></div><div class="container heroin"><div class="herotxt"><small>بنك البركة الجزائري</small><h1>معكم… <em>نرسم</em><br>مستقبلاً أفضل</h1><p>حلول مصرفية وتمويلية مبتكرة، ترافقكم في تحقيق مشاريعكم وتطلعاتكم بثقة واطمئنان.</p><a class="btn red" href="#individuals">اكتشف منتجاتنا ←</a><a class="btn outline" href="#about">تعرف علينا</a></div><div class="dots"><button class="on"></button><button></button><button></button></div></div><div class="herobottom"><div class="container">مصرفية تشاركية… شراكة تنمو معكم <span>01 / 03</span></div></div></section>
@@ -24,4 +31,10 @@
 <section class="section" id="services"><div class="container"><div class="center"><small class="kicker">معكم أينما كنتم</small><h2>خدمات تجعل حياتكم <em>أسهل</em></h2><p>استفيدوا من خدماتنا المصرفية التي تساعدكم على إنجاز معاملاتكم بكل سهولة.</p></div><div class="services"><a href="https://www.albaraka-bank.dz/?lang=ar"><i>⌘</i><h3>الخدمات الرقمية</h3><p>حلول رقمية لمتابعة خدماتكم المصرفية.</p><b>اكتشف الخدمة ←</b></a><a href="https://www.albaraka-bank.dz/agences/?lang=ar"><i>⌖</i><h3>شبكة الوكالات</h3><p>تواصلوا مع شبكة وكالاتنا عبر الوطن.</p><b>اعثر على وكالة ←</b></a><a href="https://www.albaraka-bank.dz/?lang=ar"><i>▣</i><h3>البطاقات المصرفية</h3><p>وسائل دفع لتسهيل مشترياتكم ومعاملاتكم.</p><b>اكتشف البطاقات ←</b></a><a href="https://www.albaraka-bank.dz/contact/?lang=ar"><i>✉</i><h3>خدمة الزبائن</h3><p>فريقنا في خدمتكم للإجابة عن استفساراتكم.</p><b>تواصل معنا ←</b></a></div></div></section>
 <section class="section news" id="news"><div class="container"><div class="sectionhead"><div><small class="kicker">آخر الأخبار</small><h2>أخبار <em>ومستجدات</em></h2></div><a class="more" href="https://www.albaraka-bank.dz/?lang=ar">كل الأخبار ←</a></div><div class="newsgrid"><article><img src="https://www.albaraka-bank.dz/wp-content/uploads/2025/02/slid-ar1400x700.jpg" alt="أخبار البنك"><div><small>أخبار البنك</small><h3>مجموعة البركة تجمع شركاءها لتعزيز التعاون وفتح آفاق تجارية جديدة بين الجزائر وجنوب إفريقيا</h3><a href="https://www.albaraka-bank.dz/?lang=ar">اقرأ المزيد ←</a></div></article><article><img src="https://www.albaraka-bank.dz/wp-content/uploads/2025/05/flex_ar-1.jpg" alt="التحول الرقمي"><div><small>مستجدات</small><h3>بنك البركة الجزائري راعٍ لملتقى بوابة إفريقيا الرقمية دعماً للتحول الرقمي والابتكار في إفريقيا</h3><a href="https://www.albaraka-bank.dz/?lang=ar">اقرأ المزيد ←</a></div></article></div></div></section>
 <section class="contact" id="contact"><div class="container contactin"><div><small class="kicker light">نحن هنا من أجلكم</small><h2>هل تحتاجون إلى <em>مساعدة؟</em></h2><p>يسعدنا استقبال استفساراتكم عبر الهاتف أو البريد الإلكتروني.</p><div class="contactdetails"><a href="tel:+213559449872" dir="ltr">0559 44 98 72</a><a href="mailto:bankelbarakaa@gmail.com">bankelbarakaa@gmail.com</a></div></div><a class="btn white" href="mailto:bankelbarakaa@gmail.com">راسلونا الآن ←</a></div></section></main>
-<footer><div class="container footgrid"><div><img src="https://www.albaraka-bank.dz/wp-content/uploads/2023/10/baraka-logo-ar.png" alt="بنك البركة الجزائري"><p>بنك البركة الجزائري، شريككم في الحلول المصرفية والتمويلية.</p></div><div><h4>روابط سريعة</h4><a href="#about">من نحن</a><a href="#individuals">الأفراد</a><a href="#business">المؤسسات</a><a href="#news">الأخبار</a></div><div><h4>خدماتنا</h4><a href="#services">الخدمات المصرفية</a><a href="https://www.albaraka-bank.dz/agences/?lang=ar">الوكالات</a><a href="https://www.albaraka-bank.dz/contact/?lang=ar">اتصل بنا</a></div><div><h4>معلومات التواصل</h4><a href="tel:+213559449872" dir="ltr">0559 44 98 72</a><a href="mailto:bankelbarakaa@gmail.com">bankelbarakaa@gmail.com</a><p>الموقع الرسمي</p><a href="https://www.albaraka-bank.dz/?lang=ar">albaraka-bank.dz ↗</a></div></div><div class="copyright"><div class="container">© بنك البركة الجزائري <span>جميع الحقوق محفوظة</span></div></div></footer><script src="assets/js/main.js"></script></body></html>
+<footer><div class="container footgrid"><div><img src="https://www.albaraka-bank.dz/wp-content/uploads/2023/10/baraka-logo-ar.png" alt="بنك البركة الجزائري"><p>بنك البركة الجزائري، شريككم في الحلول المصرفية والتمويلية.</p></div><div><h4>روابط سريعة</h4><a href="#about">من نحن</a><a href="#individuals">الأفراد</a><a href="#business">المؤسسات</a><a href="#news">الأخبار</a></div><div><h4>خدماتنا</h4><a href="#services">الخدمات المصرفية</a><a href="https://www.albaraka-bank.dz/agences/?lang=ar">الوكالات</a><a href="https://www.albaraka-bank.dz/contact/?lang=ar">اتصل بنا</a></div><div><h4>معلومات التواصل</h4><a href="tel:+213559449872" dir="ltr">0559 44 98 72</a><a href="mailto:bankelbarakaa@gmail.com">bankelbarakaa@gmail.com</a><p>الموقع الرسمي</p><a href="https://www.albaraka-bank.dz/?lang=ar">albaraka-bank.dz ↗</a></div></div><div class="copyright"><div class="container">© بنك البركة الجزائري <span>جميع الحقوق محفوظة</span></div></div></footer><script>
+document.getElementById('customer-request-form')?.addEventListener('submit', function(event) {
+  event.preventDefault();
+  document.getElementById('customer-form-status').textContent = 'تم اختبار النموذج محلياً فقط. لم يتم إرسال أو تخزين أي بيانات.';
+  this.reset();
+});
+</script><script src="assets/js/main.js"></script></body></html>

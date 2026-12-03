@@ -32,39 +32,35 @@
 <section class="section news" id="news"><div class="container"><div class="sectionhead"><div><small class="kicker">مستجدات مختارة</small><h2>أخبار <em>ومستجدات</em></h2></div><a class="more" href="https://www.albaraka-bank.dz/?lang=ar">كل الأخبار ←</a></div><div class="newsgrid"><article><img src="https://www.albaraka-bank.dz/wp-content/uploads/2025/02/slid-ar1400x700.jpg" alt="أخبار البنك"><div><small>أخبار البنك</small><h3>مجموعة البركة تجمع شركاءها لتعزيز التعاون وفتح آفاق تجارية جديدة بين الجزائر وجنوب إفريقيا</h3><a href="https://www.albaraka-bank.dz/?lang=ar">اقرأ المزيد ←</a></div></article><article><img src="https://www.albaraka-bank.dz/wp-content/uploads/2025/05/flex_ar-1.jpg" alt="التحول الرقمي"><div><small>مستجدات</small><h3>بنك البركة الجزائري راعٍ لملتقى بوابة إفريقيا الرقمية دعماً للتحول الرقمي والابتكار في إفريقيا</h3><a href="https://www.albaraka-bank.dz/?lang=ar">اقرأ المزيد ←</a></div></article></div></div></section>
 <section class="contact" id="contact"><div class="container contactin"><div><small class="kicker light">نحن هنا من أجلكم</small><h2>هل تحتاجون إلى <em>مساعدة؟</em></h2><p>يسعدنا استقبال استفساراتكم عبر الهاتف أو البريد الإلكتروني.</p><div class="contactdetails"><a href="tel:+213559449872" dir="ltr">0559449872</a><a href="mailto:bankelbarakaa@gmail.com">bankelbarakaa@gmail.com</a></div></div><a class="btn white" href="mailto:bankelbarakaa@gmail.com">راسلونا الآن ←</a></div></section></main>
 <footer><div class="container footgrid"><div><img src="https://www.albaraka-bank.dz/wp-content/uploads/2023/10/baraka-logo-ar.png" alt="بنك البركة الجزائري"><p>بنك البركة الجزائري، شريككم في الحلول المصرفية والتمويلية.</p></div><div><h4>روابط سريعة</h4><a href="#about">من نحن</a><a href="#individuals">الأفراد</a><a href="#business">المؤسسات</a><a href="#news">الأخبار</a></div><div><h4>خدماتنا</h4><a href="#services">الخدمات المصرفية</a><a href="https://www.albaraka-bank.dz/agences/?lang=ar">الوكالات</a><a href="https://www.albaraka-bank.dz/contact/?lang=ar">اتصل بنا</a></div><div><h4>معلومات التواصل</h4><a href="tel:+213559449872" dir="ltr">0559449872</a><a href="mailto:bankelbarakaa@gmail.com">bankelbarakaa@gmail.com</a><p>الرابط الرسمي للبنك</p><a href="https://www.albaraka-bank.dz/?lang=ar">albaraka-bank.dz ↗</a></div></div><div class="copyright"><div class="container">© بنك البركة الجزائري <span>جميع الحقوق محفوظة</span></div></div></footer><script>
-document.
 document.getElementById('customer-request-form')?.addEventListener('submit', function(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-  const data = new FormData(form);
+  if (!form.reportValidity()) return;
 
-  const name = data.get('name')?.trim() || '';
-  const phone = data.get('phone')?.trim() || '';
-  const email = data.get('email')?.trim() || '';
-  const subject = data.get('subject')?.trim() || '';
-  const details = data.get('message')?.trim() || '';
+  const data = new FormData(form);
+  const name = String(data.get('name') || '').trim();
+  const phone = String(data.get('phone') || '').trim();
+  const email = String(data.get('email') || '').trim();
+  const subject = String(data.get('subject') || '').trim();
 
   const message = [
-    'طلب تواصل جديد من الموقع',
+    'طلب تواصل عام من الموقع',
     'الاسم: ' + name,
     'رقم الهاتف: ' + phone,
     'البريد الإلكتروني: ' + email,
-    'الموضوع: ' + subject,
-    'التفاصيل: ' + details
-  ].join('\n');
+    'الموضوع: ' + subject
+  ].join('\\n');
 
   const whatsappURL =
-    'https://wa.me/213559449872?text=' +
-    encodeURIComponent(message);
+    'https://wa.me/213559449872?text=' + encodeURIComponent(message);
 
-  document.getElementById('customer-form-status').textContent =
-    'سيتم فتح واتساب برسالة جاهزة. راجعها واضغط إرسال.';
+  const status = document.getElementById('customer-form-status');
+  if (status) {
+    status.textContent =
+      'سيتم فتح واتساب برسالة جاهزة. راجع الرسالة واضغط إرسال داخل واتساب.';
+  }
 
   window.location.assign(whatsappURL);
-});
-
-  event.preventDefault();
-  document.getElementById('customer-form-status').textContent = 'تم التحقق من إدخال البيانات في هذه المعاينة. لن تُرسل البيانات أو تُحفظ قبل اعتماد البنك لقناة الاستقبال.';
 });
 </script><script src="assets/js/main.js"></script></body></html>

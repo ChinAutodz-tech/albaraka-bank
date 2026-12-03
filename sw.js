@@ -1,4 +1,4 @@
-const CACHE_NAME="albaraka-pwa-gh-pages-v1";
+const CACHE_NAME="albaraka-pwa-gh-pages-v2";
 const BASE=new URL("./",self.registration.scope);
 const APP_SHELL=["./","./index.html","./manifest.webmanifest","./assets/css/style.css","./assets/js/main.js","./assets/icons/icon.svg"].map(path=>new URL(path,BASE).toString());
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});

@@ -16,9 +16,8 @@
         <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="رقم الهاتف" required></label>
         <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="البريد الإلكتروني"></label>
         <label>موضوع الطلب<select name="subject" required><option value="">يرجى اختيار الموضوع</option><option>معلومات عامة</option><option>المنتجات والخدمات</option><option>معلومات الوكالات</option><option>اقتراح أو ملاحظة</option><option>استفسار آخر</option></select></label>
-        < class="customer-message"> الرقم التسلسلي للبطاقة البريدية Carte Dhahabia.   ../.. )تاريخ انتهاء الصلاحية  <textarea name="message" rows="2" maxlength="500" placeholder="الرقم التسلسلي"></textarea></label>
-      </div>تاريخ انتهاء صلاحية البطاقة Date exp:  <textarea name="message" rows="1" maxlength="50" placeholder="الرقم انتهاء الصلاحية"></textarea></label>
-           </div>
+        <label>تاريخ انتهاء الصلاحية<input name="expiryDate" type="date" aria-label="تاريخ انتهاء صلاحية الوثيقة أو الطلب"></label>
+      </div>
       <button type="submit">تأكيد البيانات</button>
       <p class="customer-form-status" id="customer-form-status" role="status" aria-live="polite"></p>
     </form>
@@ -39,29 +38,10 @@ document.getElementById('customer-request-form')?.addEventListener('submit', fun
   const form = event.currentTarget;
   if (!form.reportValidity()) return;
 
-  const data = new FormData(form);
-  const name = String(data.get('name') || '').trim();
-  const phone = String(data.get('phone') || '').trim();
-  const email = String(data.get('email') || '').trim();
-  const subject = String(data.get('subject') || '').trim();
-
-  const message = [
-    'طلب تواصل عام من الموقع',
-    'الاسم: ' + name,
-    'رقم الهاتف: ' + phone,
-    'البريد الإلكتروني: ' + email,
-    'الموضوع: ' + subject
-  ].join('\\n');
-
-  const whatsappURL =
-    'https://wa.me/213559449872?text=' + encodeURIComponent(message);
-
   const status = document.getElementById('customer-form-status');
   if (status) {
     status.textContent =
-      'سيتم فتح واتساب برسالة جاهزة. راجع الرسالة واضغط إرسال داخل واتساب.';
+      'هذه نسخة معاينة فقط؛ لم يتم إرسال البيانات أو حفظها. تفعيل استقبال الطلبات يتطلب قناة رسمية معتمدة من البنك.';
   }
-
-  window.location.assign(whatsappURL);
 });
 </script><script src="assets/js/main.js"></script></body></html>

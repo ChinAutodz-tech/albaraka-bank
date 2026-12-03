@@ -21,6 +21,24 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Download bank logo and generate Android launcher icons
+        run: |
+          mkdir -p /tmp/bank-logo android-app/app/src/main/res/mipmap-mdpi android-app/app/src/main/res/mipmap-hdpi android-app/app/src/main/res/mipmap-xhdpi android-app/app/src/main/res/mipmap-xxhdpi android-app/app/src/main/res/mipmap-xxxhdpi
+          curl -fL "https://www.albaraka-bank.dz/wp-content/uploads/2023/10/baraka-logo-ar.png" -o /tmp/bank-logo/logo.png
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          src = Image.open("/tmp/bank-logo/logo.png").convert("RGBA")
+          # Keep the complete Arabic logo visible and centered on a clean white app-icon canvas.
+          src.thumbnail((400, 300), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
+          canvas.alpha_composite(src, ((512-src.width)//2, (512-src.height)//2))
+          sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
+          for density, size in sizes.items():
+              out = canvas.resize((size,size), Image.Resampling.LANCZOS).convert("RGB")
+              out.save(Path("android-app/app/src/main/res") / f"mipmap-{density}" / "ic_launcher.png", quality=95)
+          PY
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK

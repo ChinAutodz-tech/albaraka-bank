@@ -31,3 +31,21 @@
  .customer-help-actions{margin-top:12px;flex-wrap:wrap}
  .customer-help-actions a{font-size:11px;padding:9px 12px}
 }
+
+/* Demo customer request form */
+.customer-help{background:#f5f8f6;border-bottom:1px solid var(--line);padding:28px 0}
+.customer-help-inner{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);align-items:start;gap:32px}
+.customer-help-copy{max-width:420px}
+.customer-help-label{display:inline-block;color:var(--r);font-size:11px;font-weight:800}
+.customer-help h2{font-size:23px;line-height:1.5;color:var(--gd);margin:5px 0}
+.customer-help p{font-size:12px;color:var(--muted);margin:0 0 9px}
+.demo-disclosure{font-size:11px;color:#52645a;font-weight:700}
+.customer-request-form{background:#fff;border:1px solid var(--line);padding:18px;border-radius:5px;box-shadow:0 8px 24px #153d2908}
+.customer-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.customer-request-form label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#40554a;font-weight:700}
+.customer-request-form input,.customer-request-form select,.customer-request-form textarea{width:100%;border:1px solid #dce5df;border-radius:3px;padding:10px;font:400 12px "Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);background:#fff;outline:none}
+.customer-request-form input:focus,.customer-request-form select:focus,.customer-request-form textarea:focus{border-color:var(--g);box-shadow:0 0 0 2px #08764b18}
+.customer-message{grid-column:1/-1}
+.customer-request-form button{margin-top:13px;border:0;border-radius:3px;background:var(--g);color:#fff;padding:10px 22px;font:700 12px "Noto Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.customer-form-status{display:inline-block;margin:0 12px;color:var(--g);font-size:11px}
+@media(max-width:760px){.customer-help{padding:19px 0}.customer-help-inner{grid-template-columns:1fr;gap:15px}.customer-help h2{font-size:19px}.customer-request-form{padding:13px}.customer-form-grid{grid-template-columns:1fr}.customer-message{grid-column:auto}.customer-request-form button{width:100%}.customer-form-status{display:block;margin:8px 0 0}}

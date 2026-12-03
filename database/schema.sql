@@ -5,4 +5,4 @@ CREATE TABLE IF NOT EXISTS admin_users (id INTEGER PRIMARY KEY AUTOINCREMENT, em
 CREATE TABLE IF NOT EXISTS site_settings (setting_key TEXT PRIMARY KEY, setting_value TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_by TEXT);
 CREATE TABLE IF NOT EXISTS audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_email TEXT NOT NULL, action TEXT NOT NULL, entity_type TEXT NOT NULL, entity_id TEXT, details TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at DESC);
-INSERT OR IGNORE INTO site_settings(setting_key,setting_value) VALUES ('contact_phone','0559449872'),('contact_email','bankelbarakaa@gmail.com');
+INSERT OR IGNORE INTO site_settings(setting_key,setting_value) VALUES ('contact_phone','0661900832'),('contact_email','fil-istimaa@albaraka-bank.com');

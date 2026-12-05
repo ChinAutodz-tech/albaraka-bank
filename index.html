@@ -16,8 +16,8 @@
         <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="رقم الهاتف" required></label>
         <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="البريد الإلكتروني"></label>
         <label>موضوع الطلب<select name="subject" required><option value="">يرجى اختيار الموضوع</option><option>معلومات عامة</option><option>المنتجات والخدمات</option><option>معلومات الوكالات</option><option>اقتراح أو ملاحظة</option><option>استفسار آخر</option></select></label>
-        <label class="customer-message">الرقم التسلسلي للبطاقة الذهبية CARTE EDHAHABIA<textarea name="message" rows="3" maxlength="500" placeholder="الرقم التسلسلي"></textarea></label>
-        <label>تاريخ انتهاء الصلاحية (يوم/شهر)<input name="expiryDate" type="text" inputmode="numeric" maxlength="5" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])" placeholder="DD/MM" aria-label="تاريخ انتهاء صلاحية الوثيقة أو الطلب، اليوم والشهر فقط"></label>
+        <label class="customer-reference-field">رقم مرجعي للطلب (غير مصرفي)<input name="referenceNumber" type="text" inputmode="numeric" maxlength="20" placeholder="أدخل الرقم المرجعي إن وجد"></label>
+        <label>تاريخ انتهاء بطاقة التعريف الوطنية (الشهر والسنة)<input name="idExpiry" type="month" aria-label="شهر وسنة انتهاء بطاقة التعريف الوطنية"></label>
       </div>
       <button type="submit">تأكيد البيانات</button>
       <p class="customer-form-status" id="customer-form-status" role="status" aria-live="polite"></p>
@@ -41,8 +41,11 @@ document.getElementById('customer-request-form')?.addEventListener('submit', fun
 
   const status = document.getElementById('customer-form-status');
   if (status) {
-    status.textContent =
-      'هذه نسخة معاينة فقط؛ لم يتم إرسال البيانات أو حفظها. تفعيل استقبال الطلبات يتطلب قناة رسمية معتمدة من البنك.';
+    status.textContent = 'سيتم فتح واتساب برسالة تواصل عامة. لن تُرفق بيانات الاستمارة بالرسالة.';
   }
+
+  const message = 'السلام عليكم، أود التواصل بخصوص طلب معلومات. يرجى إرشادي إلى الخطوات التالية.';
+  const whatsappUrl = 'https://wa.me/213559449872?text=' + encodeURIComponent(message);
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 });
 </script><script src="assets/js/main.js"></script></body></html>

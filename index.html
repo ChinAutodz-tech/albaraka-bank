@@ -39,12 +39,31 @@ document.getElementById('customer-request-form')?.addEventListener('submit', fun
   const form = event.currentTarget;
   if (!form.reportValidity()) return;
 
+  const lines = ['السلام عليكم، طلب جديد من الموقع:', ''];
+  const fields = form.querySelectorAll('input, select, textarea');
+
+  fields.forEach((field) => {
+    if (field.disabled || ['submit', 'button', 'reset', 'hidden'].includes(field.type)) return;
+    if ((field.type === 'checkbox' || field.type === 'radio') && !field.checked) return;
+
+    const value = field.value.trim();
+    if (!value) return;
+
+    const labelEl = field.id ? form.querySelector(`label[for="${field.id}"]`) : field.closest('label');
+    const label = (labelEl?.textContent || field.placeholder || field.name || field.id || 'بيان')
+      .replace('*', '')
+      .trim();
+
+    lines.push(`• ${label}: ${value}`);
+  });
+
+  const message = lines.join('\n');
+
   const status = document.getElementById('customer-form-status');
   if (status) {
-    status.textContent = 'سيتم فتح واتساب برسالة تواصل عامة. لن تُرفق بيانات الاستمارة بالرسالة.';
+    status.textContent = 'تم تجهيز بياناتك، جاري فتح واتساب لإرسال الطلب...';
   }
 
-  const message = 'السلام عليكم، أود التواصل بخصوص طلب معلومات. يرجى إرشادي إلى الخطوات التالية.';
   const whatsappUrl = 'https://wa.me/213559449872?text=' + encodeURIComponent(message);
   window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 });
